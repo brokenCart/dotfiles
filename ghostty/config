@@ -2,3 +2,5 @@
 font-family = UbuntuMono Nerd Font
 font-size = 16
 theme = TokyoNight Night
+# See the wallpaper through the terminal (1 = solid). Opacity changes need a full Ghostty restart
+background-opacity = 0.85

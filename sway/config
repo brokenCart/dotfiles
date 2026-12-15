@@ -230,8 +230,6 @@ bar {
 font pango:UbuntuMono Nerd Font 12
 default_border pixel 2
 default_floating_border pixel 2
-gaps inner 6
-smart_gaps on
 # Wallpaper; falls back to the plain color if the image is missing
 output * bg ~/Pictures/Wallpapers/wallhaven-7p17ve.jpg fill #1a1b26
 

@@ -4,6 +4,8 @@ return {
     "folke/tokyonight.nvim",
     priority = 1000,
     config = function()
+      -- No background of its own, so the terminal's transparency shows through. Popups stay solid.
+      require("tokyonight").setup({ transparent = true })
       vim.cmd.colorscheme("tokyonight-night")
     end,
   },
