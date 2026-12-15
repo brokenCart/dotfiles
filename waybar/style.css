@@ -16,9 +16,9 @@ window#waybar {
     background: transparent;
     border-radius: 0;
 }
+#workspaces button:hover   { background: #26233a; box-shadow: none; }
 #workspaces button.focused { color: #191724; background: #ebbcba; }
 #workspaces button.urgent  { color: #191724; background: #eb6f92; }
-#workspaces button:hover   { background: #26233a; box-shadow: none; }
 
 #mode { color: #191724; background: #f6c177; padding: 0 8px; }
 #window { color: #908caa; padding: 0 16px; }
