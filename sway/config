@@ -249,3 +249,6 @@ client.urgent           #f7768e #f7768e #1a1b26 #f7768e   #f7768e
 bindsym $mod+Escape exec swaylock -f -c 1a1b26
 
 include /etc/sway/config.d/*
+
+# Restart the desktop portals at login, so a logout can't leave them broken
+exec ~/.config/sway/restart-portals.sh

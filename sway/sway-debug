@@ -1,0 +1,7 @@
+#!/usr/bin/env bash
+# Start sway with full logging. Installed to /usr/local/bin, see the README.
+# Keeps this session's log and the previous one.
+dir="${XDG_STATE_HOME:-$HOME/.local/state}/sway"
+mkdir -p "$dir" && chmod 700 "$dir"
+[ -f "$dir/sway.log" ] && mv -f "$dir/sway.log" "$dir/sway.log.old"
+exec sway -d >"$dir/sway.log" 2>&1

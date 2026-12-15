@@ -19,3 +19,12 @@ Then start `nvim` once: it installs plugins and language servers on its own.
 
 Sway needs: `sudo apt install sway swaybg swayidle swaylock waybar wofi`.
 Pick **Sway** from the gear menu on the login screen.
+
+### Sway debug log (optional)
+
+Adds a **Sway (debug log)** choice to the login screen. It logs to `~/.local/state/sway/sway.log`.
+
+```bash
+sudo install -m 755 ~/dotfiles/sway/sway-debug /usr/local/bin/sway-debug
+sudo install -m 644 ~/dotfiles/sway/sway-debug.desktop /usr/share/wayland-sessions/sway-debug.desktop
+```

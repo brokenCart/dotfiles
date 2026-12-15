@@ -1,0 +1,6 @@
+[Desktop Entry]
+Name=Sway (debug log)
+Comment=Sway with full logging to ~/.local/state/sway/sway.log
+Exec=/usr/local/bin/sway-debug
+Type=Application
+DesktopNames=sway;wlroots
