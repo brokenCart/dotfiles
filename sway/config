@@ -216,8 +216,10 @@ bindsym $mod+r mode "resize"
     # Special keys to adjust brightness via brightnessctl
     bindsym --locked XF86MonBrightnessDown exec brightnessctl set 5%-
     bindsym --locked XF86MonBrightnessUp exec brightnessctl set 5%+
-    # Special key to take a screenshot with grim
-    bindsym Print exec grim
+    # Screenshots: saved to ~/Pictures/Screenshots and copied to the clipboard
+    bindsym Print exec ~/.config/sway/screenshot.sh
+    bindsym Shift+Print exec ~/.config/sway/screenshot.sh region
+    bindsym $mod+Shift+s exec ~/.config/sway/screenshot.sh region
 
 #
 # Status Bar:
