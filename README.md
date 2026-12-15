@@ -28,3 +28,20 @@ Adds a **Sway (debug log)** choice to the login screen. It logs to `~/.local/sta
 sudo install -m 755 ~/dotfiles/sway/sway-debug /usr/local/bin/sway-debug
 sudo install -m 644 ~/dotfiles/sway/sway-debug.desktop /usr/share/wayland-sessions/sway-debug.desktop
 ```
+
+### Claude Desktop on Sway
+
+Claude Desktop needs two launch flags here:
+
+- `--disable-features=WaylandFractionalScaleV1`: fixes blurry text at 125% scale
+- `--password-store=gnome-libsecret`: lets it find GNOME Keyring
+
+This makes a user launcher with both. Quit Claude and reopen it from wofi afterwards.
+
+```bash
+mkdir -p ~/.local/share/applications
+sed 's/^Exec=claude-desktop /&--password-store=gnome-libsecret --disable-features=WaylandFractionalScaleV1 /' \
+  /usr/share/applications/com.anthropic.Claude.desktop > ~/.local/share/applications/com.anthropic.Claude.desktop
+```
+
+To undo it, delete that file. If Claude is sharp without the first flag after an update, drop the flag.
