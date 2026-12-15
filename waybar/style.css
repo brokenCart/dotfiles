@@ -21,17 +21,14 @@ window#waybar {
 #workspaces button:hover   { background: #24283b; box-shadow: none; }
 
 #mode { color: #1a1b26; background: #e0af68; padding: 0 8px; }
-#window { color: #a9b1d6; }
+#window { color: #a9b1d6; padding: 0 16px; }
 
-#pulseaudio, #bluetooth, #network, #cpu, #memory, #battery, #clock, #tray {
-    padding: 0 10px;
+#bluetooth, #network, #battery, #clock, #tray {
+    padding: 0 5px;
 }
 #clock      { color: #7aa2f7; }
-#cpu        { color: #9ece6a; }
-#memory     { color: #bb9af7; }
 #network    { color: #7dcfff; }
-#pulseaudio { color: #e0af68; }
 #bluetooth  { color: #7aa2f7; }
-#network.disconnected, #pulseaudio.muted, #bluetooth.off, #bluetooth.disabled { color: #565f89; }
+#network.disconnected, #bluetooth.off, #bluetooth.disabled { color: #565f89; }
 #battery.warning:not(.charging)  { color: #e0af68; }
 #battery.critical:not(.charging) { color: #f7768e; }

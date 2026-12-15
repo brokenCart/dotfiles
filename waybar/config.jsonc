@@ -5,43 +5,36 @@
     "height": 28,
     "modules-left": ["sway/workspaces", "sway/mode"],
     "modules-center": ["sway/window"],
-    "modules-right": ["pulseaudio", "bluetooth", "network", "cpu", "memory", "battery", "clock", "tray"],
+    "modules-right": ["bluetooth", "network", "battery", "clock", "tray"],
 
-    "sway/window": { "max-length": 60 },
+    "sway/window": { "max-length": 40 },
     "clock": {
-        "format": "  {:%a %d %b  %H:%M}",
+        "format": " {:%a %d %b  %H:%M}",
         "tooltip-format": "<tt>{calendar}</tt>"
     },
-    "cpu": { "format": "  {usage}%", "interval": 5 },
-    "memory": { "format": "  {percentage}%", "interval": 10 },
     "battery": {
         "states": { "warning": 25, "critical": 10 },
-        "format": "{icon}  {capacity}%",
-        "format-charging": "󰂄  {capacity}%",
-        "format-icons": ["", "", "", "", ""]
+        "format": "{icon} {capacity}%",
+        "format-charging": "󰂄 {capacity}%",
+        "format-icons": ["", "", "", "", ""]
     },
     "network": {
-        "format-wifi": "  {essid}",
-        "format-ethernet": "󰈀  wired",
-        "format-disconnected": "󰖪  offline",
+        "format-wifi": " {essid}",
+        "format-ethernet": "󰈀 wired",
+        "format-disconnected": "󰖪 offline",
         "tooltip-format": "{ifname} {ipaddr}",
         // GNOME Settings refuses to start outside GNOME without this variable
         "on-click": "env XDG_CURRENT_DESKTOP=GNOME gnome-control-center wifi",
         "on-click-right": "env XDG_CURRENT_DESKTOP=GNOME gnome-control-center wifi"
     },
-    "pulseaudio": {
-        "format": "{icon}  {volume}%",
-        "format-muted": "󰝟  muted",
-        "format-icons": { "default": ["", "", ""] },
-        "on-click": "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle"
-    },
+    // Connected device names are in the tooltip, to keep the bar short.
     // Left click: on/off. Right click: Blueman, for pairing and connecting.
     "bluetooth": {
-        "format-on": "󰂯  on",
-        "format-off": "󰂲  off",
-        "format-disabled": "󰂲  off",
-        "format-connected": "󰂱  {device_alias}",
-        "format-connected-battery": "󰂱  {device_alias} {device_battery_percentage}%",
+        "format-on": "󰂯 on",
+        "format-off": "󰂲 off",
+        "format-disabled": "󰂲 off",
+        "format-connected": "󰂱 on",
+        "format-connected-battery": "󰂱 {device_battery_percentage}%",
         "format-no-controller": "",
         "tooltip-format": "{controller_alias}: {status}",
         "tooltip-format-connected": "{device_enumerate}",
