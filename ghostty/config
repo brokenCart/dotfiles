@@ -4,3 +4,6 @@ font-size = 16
 theme = Rose Pine
 # See the wallpaper through the terminal (1 = solid). Opacity changes need a full Ghostty restart
 background-opacity = 0.85
+# Run fish, or bash where fish isn't installed. The login shell stays bash
+command = shell:command -v fish >/dev/null && exec fish; exec bash
+shell-integration = fish

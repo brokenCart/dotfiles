@@ -4,6 +4,7 @@
 |------------|----------------------|-------------------------------------------------------------------|
 | `nvim/`    | `~/.config/nvim`     | Neovim: lazy.nvim, LSP via Mason, telescope, treesitter, rose-pine |
 | `ghostty/` | `~/.config/ghostty`  | Ghostty: UbuntuMono Nerd Font 16, Rosé Pine theme                 |
+| `fish/`    | `~/.config/fish`     | Fish: Rosé Pine, git prompt, fzf keys, zoxide, nvm wrapper         |
 | `sway/`    | `~/.config/sway`     | Sway (Wayland tiling WM): Ghostty, wofi, waybar, Rosé Pine borders, lock on sleep, spiral auto-tiling |
 | `waybar/`  | `~/.config/waybar`   | Waybar: workspaces, battery, clock, tray (WiFi and Bluetooth) |
 | `mako/`    | `~/.config/mako`     | Mako: notifications in Sway, Rosé Pine                            |
@@ -17,6 +18,14 @@ git clone https://github.com/brokenCart/dotfiles ~/dotfiles
 
 Existing configs are moved aside to `*.bak.<timestamp>`, not deleted.
 Then start `nvim` once: it installs plugins and language servers on its own.
+
+Fish needs:
+
+```bash
+sudo apt install fish fzf fd-find zoxide
+```
+
+Ghostty starts fish, or bash if fish isn't installed. The login shell stays bash, so `~/.profile` keeps working.
 
 Sway needs:
 

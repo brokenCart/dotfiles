@@ -5,7 +5,7 @@ set -euo pipefail
 repo="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 mkdir -p "$HOME/.config"
 
-for name in nvim ghostty sway waybar mako; do
+for name in nvim ghostty fish sway waybar mako; do
   target="$HOME/.config/$name"
   if [ -L "$target" ] && [ "$(readlink "$target")" = "$repo/$name" ]; then
     echo "ok       $target"
