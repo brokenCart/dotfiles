@@ -1,6 +1,6 @@
 # Ghostty config. Reload with Ctrl+Shift+, — see all options: ghostty +show-config --default --docs
 font-family = UbuntuMono Nerd Font
 font-size = 16
-theme = TokyoNight Night
+theme = Rose Pine
 # See the wallpaper through the terminal (1 = solid). Opacity changes need a full Ghostty restart
 background-opacity = 0.85

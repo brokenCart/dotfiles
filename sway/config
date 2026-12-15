@@ -42,7 +42,7 @@ output eDP-1 scale 1.25
 # No lock or screen-off after inactivity. Only lock before the computer goes
 # to sleep; $mod+Escape locks by hand.
 #
-exec swayidle -w before-sleep 'swaylock -f -c 1a1b26'
+exec swayidle -w before-sleep 'swaylock -f -c 191724'
 
 ### Input configuration
 #
@@ -225,22 +225,22 @@ bar {
 }
 
 #
-# Look: TokyoNight Night, to match nvim and ghostty
+# Look: Rosé Pine, to match nvim and ghostty
 #
 font pango:UbuntuMono Nerd Font 12
 default_border pixel 2
 default_floating_border pixel 2
 # Wallpaper; falls back to the plain color if the image is missing
-output * bg ~/Pictures/Wallpapers/wallhaven-7p17ve.jpg fill #1a1b26
+output * bg ~/Pictures/Wallpapers/wallhaven-5d1m61.png fill #191724
 
 # class                 border  bg      text    indicator child_border
-client.focused          #7aa2f7 #7aa2f7 #1a1b26 #bb9af7   #7aa2f7
-client.focused_inactive #414868 #24283b #c0caf5 #414868   #414868
-client.unfocused        #24283b #1a1b26 #565f89 #24283b   #24283b
-client.urgent           #f7768e #f7768e #1a1b26 #f7768e   #f7768e
+client.focused          #ebbcba #ebbcba #191724 #c4a7e7   #ebbcba
+client.focused_inactive #403d52 #26233a #e0def4 #403d52   #403d52
+client.unfocused        #26233a #191724 #6e6a86 #26233a   #26233a
+client.urgent           #eb6f92 #eb6f92 #191724 #eb6f92   #eb6f92
 
 # Lock the screen by hand
-bindsym $mod+Escape exec swaylock -f -c 1a1b26
+bindsym $mod+Escape exec swaylock -f -c 191724
 
 # Tile in a spiral (1, 1/2, 1/4, ...): split the focused window along its longer side
 exec ~/.config/sway/autotile.py

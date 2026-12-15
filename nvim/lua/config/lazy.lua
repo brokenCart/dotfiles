@@ -14,7 +14,7 @@ vim.opt.rtp:prepend(lazypath)
 
 require("lazy").setup({
   spec = { { import = "plugins" } }, -- every file in lua/plugins/ is a plugin spec
-  install = { colorscheme = { "tokyonight" } },
+  install = { colorscheme = { "rose-pine" } },
   checker = { enabled = false }, -- don't nag about updates; run :Lazy update yourself
   ui = {
     icons = vim.g.have_nerd_font and {} or {

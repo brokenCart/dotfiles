@@ -1,17 +1,17 @@
 # Mako config. Reload: makoctl reload. Docs: man 5 mako
-# TokyoNight Night, to match sway, nvim and ghostty
+# Rosé Pine, to match sway, nvim and ghostty
 font=UbuntuMono Nerd Font 12
-background-color=#1a1b26
-text-color=#c0caf5
-border-color=#7aa2f7
+background-color=#191724
+text-color=#e0def4
+border-color=#ebbcba
 border-size=2
-progress-color=over #414868
+progress-color=over #403d52
 padding=10
 default-timeout=8000
 
 [urgency=low]
-border-color=#414868
+border-color=#403d52
 
 [urgency=critical]
-border-color=#f7768e
+border-color=#eb6f92
 default-timeout=0

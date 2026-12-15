@@ -2,11 +2,11 @@
 
 | Folder     | Linked to            | What                                                              |
 |------------|----------------------|-------------------------------------------------------------------|
-| `nvim/`    | `~/.config/nvim`     | Neovim: lazy.nvim, LSP via Mason, telescope, treesitter, tokyonight |
-| `ghostty/` | `~/.config/ghostty`  | Ghostty: UbuntuMono Nerd Font 16, TokyoNight Night theme          |
-| `sway/`    | `~/.config/sway`     | Sway (Wayland tiling WM): Ghostty, wofi, waybar, TokyoNight borders, lock on sleep, spiral auto-tiling |
+| `nvim/`    | `~/.config/nvim`     | Neovim: lazy.nvim, LSP via Mason, telescope, treesitter, rose-pine |
+| `ghostty/` | `~/.config/ghostty`  | Ghostty: UbuntuMono Nerd Font 16, Rosé Pine theme                 |
+| `sway/`    | `~/.config/sway`     | Sway (Wayland tiling WM): Ghostty, wofi, waybar, Rosé Pine borders, lock on sleep, spiral auto-tiling |
 | `waybar/`  | `~/.config/waybar`   | Waybar: workspaces, battery, clock, tray (WiFi and Bluetooth) |
-| `mako/`    | `~/.config/mako`     | Mako: notifications in Sway, TokyoNight                           |
+| `mako/`    | `~/.config/mako`     | Mako: notifications in Sway, Rosé Pine                            |
 
 ## Install
 
@@ -31,9 +31,9 @@ Pick **Sway** from the gear menu on the login screen.
 
 ### Wallpaper
 
-The wallpaper isn't in this repo. Sway loads [wallhaven-7p17ve](https://wallhaven.cc/w/7p17ve) from
-`~/Pictures/Wallpapers/wallhaven-7p17ve.jpg`, so save it there on a new machine. Without it, you get a plain
-TokyoNight background. To use another image, change the `output * bg` line in `sway/config`.
+The wallpaper isn't in this repo. Sway loads [wallhaven-5d1m61](https://wallhaven.cc/w/5d1m61) from
+`~/Pictures/Wallpapers/wallhaven-5d1m61.png`, so save it there on a new machine. Without it, you get a plain
+Rosé Pine background. To use another image, change the `output * bg` line in `sway/config`.
 
 ### Sway debug log (optional)
 
