@@ -16,7 +16,7 @@ set $right l
 # Your preferred terminal emulator
 set $term ghostty
 # Your preferred application launcher
-set $menu wofi --show drun --insensitive
+set $menu wofi --show drun --insensitive --matching fuzzy --allow-images
 
 include /etc/sway/config-vars.d/*
 
