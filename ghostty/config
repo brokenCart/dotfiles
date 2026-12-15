@@ -1,0 +1,4 @@
+# Ghostty config. Reload with Ctrl+Shift+, — see all options: ghostty +show-config --default --docs
+font-family = UbuntuMono Nerd Font
+font-size = 16
+theme = TokyoNight Night
