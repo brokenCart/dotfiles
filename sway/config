@@ -248,6 +248,8 @@ exec ~/.config/sway/autotile.py
 # WiFi and Bluetooth tray icons
 exec nm-applet --indicator
 exec blueman-applet
+# Cloudflare WARP tray icon. Its systemd unit needs graphical-session.target, which sway never starts.
+exec /bin/warp-taskbar
 for_window [app_id="nm-connection-editor"] floating enable
 
 # Notifications, and password prompts for apps that need admin rights.
