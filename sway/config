@@ -46,14 +46,15 @@ exec swayidle -w before-sleep 'swaylock -f -c 1a1b26'
 
 ### Input configuration
 #
+# Touchpad: same as GNOME has it
+input type:touchpad {
+    dwt enabled
+    tap enabled
+    natural_scroll enabled
+    click_method clickfinger
+}
+
 # Example configuration:
-#
-#   input type:touchpad {
-#       dwt enabled
-#       tap enabled
-#       natural_scroll enabled
-#       middle_emulation enabled
-#   }
 #
 #   input type:keyboard {
 #       xkb_layout "eu"
@@ -231,7 +232,8 @@ default_border pixel 2
 default_floating_border pixel 2
 gaps inner 6
 smart_gaps on
-output * bg #1a1b26 solid_color
+# Wallpaper; falls back to the plain color if the image is missing
+output * bg ~/Pictures/Wallpapers/wallhaven-jerok5.png fill #1a1b26
 
 # class                 border  bg      text    indicator child_border
 client.focused          #7aa2f7 #7aa2f7 #1a1b26 #bb9af7   #7aa2f7
@@ -244,6 +246,11 @@ bindsym $mod+Escape exec swaylock -f -c 1a1b26
 
 # Tile in a spiral (1, 1/2, 1/4, ...): split the focused window along its longer side
 exec ~/.config/sway/autotile.py
+
+# Notifications, and password prompts for apps that need admin rights.
+# GNOME has both built in; sway doesn't.
+exec mako
+exec /usr/libexec/polkit-mate-authentication-agent-1
 
 include /etc/sway/config.d/*
 

@@ -5,7 +5,8 @@
 set -uo pipefail
 export XDG_CURRENT_DESKTOP=sway
 vars=(DISPLAY WAYLAND_DISPLAY SWAYSOCK XDG_CURRENT_DESKTOP)
-units=(xdg-desktop-portal-gtk.service xdg-desktop-portal.service)
+# wlr does screen sharing, gtk the rest.
+units=(xdg-desktop-portal-wlr.service xdg-desktop-portal-gtk.service xdg-desktop-portal.service)
 
 # The services need this session's display before they start.
 dbus-update-activation-environment --systemd "${vars[@]}"

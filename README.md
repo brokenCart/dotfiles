@@ -6,6 +6,7 @@
 | `ghostty/` | `~/.config/ghostty`  | Ghostty: UbuntuMono Nerd Font 16, TokyoNight Night theme          |
 | `sway/`    | `~/.config/sway`     | Sway (Wayland tiling WM): Ghostty, wofi, waybar, TokyoNight borders, lock on sleep, spiral auto-tiling |
 | `waybar/`  | `~/.config/waybar`   | Waybar: workspaces, volume, network, cpu, memory, battery, clock   |
+| `mako/`    | `~/.config/mako`     | Mako: notifications in Sway, TokyoNight                           |
 
 ## Install
 
@@ -17,7 +18,14 @@ git clone https://github.com/brokenCart/dotfiles ~/dotfiles
 Existing configs are moved aside to `*.bak.<timestamp>`, not deleted.
 Then start `nvim` once: it installs plugins and language servers on its own.
 
-Sway needs: `sudo apt install sway swaybg swayidle swaylock waybar wofi`.
+Sway needs:
+
+```bash
+sudo apt install sway swaybg swayidle swaylock waybar wofi \
+  grim slurp wl-clipboard brightnessctl \
+  mako-notifier mate-polkit xdg-desktop-portal-wlr
+```
+
 Pick **Sway** from the gear menu on the login screen.
 
 ### Sway debug log (optional)
