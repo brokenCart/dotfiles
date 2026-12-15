@@ -233,7 +233,7 @@ default_floating_border pixel 2
 gaps inner 6
 smart_gaps on
 # Wallpaper; falls back to the plain color if the image is missing
-output * bg ~/Pictures/Wallpapers/wallhaven-jerok5.png fill #1a1b26
+output * bg ~/Pictures/Wallpapers/wallhaven-7p17ve.jpg fill #1a1b26
 
 # class                 border  bg      text    indicator child_border
 client.focused          #7aa2f7 #7aa2f7 #1a1b26 #bb9af7   #7aa2f7
