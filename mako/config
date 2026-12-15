@@ -1,6 +1,6 @@
 # Mako config. Reload: makoctl reload. Docs: man 5 mako
 # Rosé Pine, to match sway, nvim and ghostty
-font=UbuntuMono Nerd Font 12
+font=UbuntuMono Nerd Font 15
 background-color=#191724
 text-color=#e0def4
 border-color=#ebbcba

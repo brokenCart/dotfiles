@@ -16,7 +16,7 @@ set $right l
 # Your preferred terminal emulator
 set $term ghostty
 # Your preferred application launcher
-set $menu wofi --show drun
+set $menu wofi --show drun --insensitive
 
 include /etc/sway/config-vars.d/*
 
@@ -34,8 +34,10 @@ include /etc/sway/config-vars.d/*
 #
 # You can get the names of your outputs by running: swaymsg -t get_outputs
 
-# Laptop panel (15.3" 1920x1200): 125%, same as GNOME had it
-output eDP-1 scale 1.25
+# Laptop panel (15.3" 1920x1200): 100%, because Electron apps are blurry at 125%.
+# Text is 25% larger instead. GNOME shares this setting.
+output eDP-1 scale 1
+exec gsettings set org.gnome.desktop.interface text-scaling-factor 1.25
 
 ### Idle configuration
 #
@@ -227,7 +229,7 @@ bar {
 #
 # Look: Rosé Pine, to match nvim and ghostty
 #
-font pango:UbuntuMono Nerd Font 12
+font pango:UbuntuMono Nerd Font 15
 default_border pixel 2
 default_floating_border pixel 2
 # Wallpaper; falls back to the plain color if the image is missing
