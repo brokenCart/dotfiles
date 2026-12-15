@@ -4,7 +4,7 @@
 |------------|----------------------|-------------------------------------------------------------------|
 | `nvim/`    | `~/.config/nvim`     | Neovim: lazy.nvim, LSP via Mason, telescope, treesitter, tokyonight |
 | `ghostty/` | `~/.config/ghostty`  | Ghostty: UbuntuMono Nerd Font 16, TokyoNight Night theme          |
-| `sway/`    | `~/.config/sway`     | Sway (Wayland tiling WM): Ghostty, wofi, waybar, TokyoNight borders, idle lock, spiral auto-tiling |
+| `sway/`    | `~/.config/sway`     | Sway (Wayland tiling WM): Ghostty, wofi, waybar, TokyoNight borders, lock on sleep, spiral auto-tiling |
 | `waybar/`  | `~/.config/waybar`   | Waybar: workspaces, volume, network, cpu, memory, battery, clock   |
 
 ## Install
