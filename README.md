@@ -5,7 +5,7 @@
 | `nvim/`    | `~/.config/nvim`     | Neovim: lazy.nvim, LSP via Mason, telescope, treesitter, tokyonight |
 | `ghostty/` | `~/.config/ghostty`  | Ghostty: UbuntuMono Nerd Font 16, TokyoNight Night theme          |
 | `sway/`    | `~/.config/sway`     | Sway (Wayland tiling WM): Ghostty, wofi, waybar, TokyoNight borders, lock on sleep, spiral auto-tiling |
-| `waybar/`  | `~/.config/waybar`   | Waybar: workspaces, bluetooth, network, battery, clock |
+| `waybar/`  | `~/.config/waybar`   | Waybar: workspaces, battery, clock, tray (WiFi and Bluetooth) |
 | `mako/`    | `~/.config/mako`     | Mako: notifications in Sway, TokyoNight                           |
 
 ## Install
@@ -24,7 +24,7 @@ Sway needs:
 sudo apt install sway swaybg swayidle swaylock waybar wofi blueman \
   grim slurp wl-clipboard brightnessctl \
   mako-notifier mate-polkit xdg-desktop-portal-wlr \
-  libnotify-bin
+  libnotify-bin network-manager-applet nm-connection-editor
 ```
 
 Pick **Sway** from the gear menu on the login screen.
