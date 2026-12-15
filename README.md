@@ -63,6 +63,17 @@ sed 's/^Exec=claude-desktop /&--password-store=gnome-libsecret /' \
   /usr/share/applications/com.anthropic.Claude.desktop > ~/.local/share/applications/com.anthropic.Claude.desktop
 ```
 
+### Spotify on Sway
+
+The Spotify snap runs through XWayland and shows its own white cursor. Running it natively on Wayland lets
+Sway draw the normal one. This makes a user launcher for it:
+
+```bash
+mkdir -p ~/.local/share/applications
+sed 's|^Exec=/snap/bin/spotify |&--ozone-platform=wayland |' \
+  /var/lib/snapd/desktop/applications/spotify_spotify.desktop > ~/.local/share/applications/spotify_spotify.desktop
+```
+
 ### Display scale on Sway
 
 Electron apps are blurry at 125%, so the scale is 100% with text 25% larger. GNOME shares the text setting;

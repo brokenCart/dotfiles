@@ -39,10 +39,6 @@ include /etc/sway/config-vars.d/*
 output eDP-1 scale 1
 exec gsettings set org.gnome.desktop.interface text-scaling-factor 1.25
 
-# Name the cursor theme explicitly. Snaps (Spotify) can't see the system default
-# and fall back to a white cursor. This also sets XCURSOR_THEME for apps.
-seat seat0 xcursor_theme Adwaita 24
-
 ### Idle configuration
 #
 # No lock or screen-off after inactivity. Only lock before the computer goes
