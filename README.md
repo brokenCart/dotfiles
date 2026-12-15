@@ -28,6 +28,12 @@ sudo apt install sway swaybg swayidle swaylock waybar wofi \
 
 Pick **Sway** from the gear menu on the login screen.
 
+### Wallpaper
+
+The wallpaper isn't in this repo. Sway loads [wallhaven-7p17ve](https://wallhaven.cc/w/7p17ve) from
+`~/Pictures/Wallpapers/wallhaven-7p17ve.jpg`, so save it there on a new machine. Without it, you get a plain
+TokyoNight background. To use another image, change the `output * bg` line in `sway/config`.
+
 ### Sway debug log (optional)
 
 Adds a **Sway (debug log)** choice to the login screen. It logs to `~/.local/state/sway/sway.log`.
