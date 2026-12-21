@@ -1,0 +1,62 @@
+{
+    "layer": "top",
+    "position": "top",
+    "height": 30,
+    "spacing": 0,
+    "modules-left": [
+        "sway/workspaces",
+        "sway/mode"
+    ],
+    "modules-center": [
+        "clock"
+    ],
+    "modules-right": [
+        "tray",
+        "power-profiles-daemon",
+        "battery"
+    ],
+    "sway/workspaces": {
+        "disable-scroll": true
+    },
+    "sway/mode": {
+        "format": "{}"
+    },
+    "clock": {
+        "format": "<span size='large' rise='-1pt'>󰃮</span> {:%a %d %b   <span size='large' rise='-1pt'>󰅐</span> %H:%M}",
+        "tooltip-format": "<tt>{calendar}</tt>"
+    },
+    "tray": {
+        "spacing": 8
+    },
+    "battery": {
+        "format": "<span size='large' rise='-1pt'>{icon}</span> {capacity}%",
+        "format-charging": "<span size='large' rise='-1pt'>󰂄</span> {capacity}%",
+        "format-plugged": "<span size='large' rise='-1pt'>󰚥</span> {capacity}%",
+        "format-icons": [
+            "󰁺",
+            "󰁻",
+            "󰁼",
+            "󰁽",
+            "󰁾",
+            "󰁿",
+            "󰂀",
+            "󰂁",
+            "󰂂",
+            "󰁹"
+        ],
+        "states": {
+            "warning": 20,
+            "critical": 10
+        }
+    },
+    "power-profiles-daemon": {
+        "format": "<span size='large' rise='-1pt'>{icon}</span>",
+        "tooltip-format": "Power mode: {profile}\nClick to change",
+        "format-icons": {
+            "power-saver": "󰌪",
+            "balanced": "󰗑",
+            "performance": "󰓅",
+            "default": "󰗑"
+        }
+    }
+}

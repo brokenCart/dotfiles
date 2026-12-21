@@ -1,0 +1,65 @@
+#!/usr/bin/env bash
+# Night light for sway, on or off with no schedule. It shares GNOME's Night Light
+# on/off switch and warmth (org.gnome.settings-daemon.plugins.color), so
+# turning it on or off in either place affects both.
+#
+#   nightlight          apply GNOME's setting and (re)start the watcher (sway exec_always)
+#   nightlight toggle   turn night light on or off
+set -u
+
+self=$(readlink -f "$0")
+schema=org.gnome.settings-daemon.plugins.color
+pidfile="${XDG_RUNTIME_DIR:-/tmp}/nightlight.pid"
+sunpid="${XDG_RUNTIME_DIR:-/tmp}/nightlight-wlsunset.pid"
+
+get() { gsettings get "$schema" "$1"; }
+
+stop_sun() {
+    [[ -f $sunpid ]] && kill "$(<"$sunpid")" 2>/dev/null
+    rm -f "$sunpid"
+}
+
+apply() {
+    stop_sun
+    [[ $(get night-light-enabled) == true ]] || return 0
+    command -v wlsunset >/dev/null || { echo "nightlight: wlsunset is not installed" >&2; return 1; }
+
+    local temp args
+    temp=$(get night-light-temperature | awk '{print $NF}')
+    (( temp < 1000 )) && temp=1000
+    (( temp > 6000 )) && temp=6000
+    # No schedule: when on, stay warm all day. wlsunset always follows a
+    # day/night cycle, so make day and night (almost) the same temperature.
+    args=(-t "$temp" -T "$((temp + 1))" -S 06:00 -s 18:00 -d 1)
+
+    setsid -f wlsunset "${args[@]}" >/dev/null 2>&1
+    sleep 0.2
+    pgrep -nx wlsunset > "$sunpid"
+}
+
+watch() {
+    echo $$ > "$pidfile"
+    dconf watch /org/gnome/settings-daemon/plugins/color/ | while read -r line; do
+        [[ $line == /org/gnome/settings-daemon/plugins/color/night-light* ]] && apply
+    done
+}
+
+case ${1:-} in
+    "")
+        [[ -f $pidfile ]] && kill -- "-$(<"$pidfile")" 2>/dev/null
+        rm -f "$pidfile"
+        apply
+        setsid -f "$self" --watch >/dev/null 2>&1
+        ;;
+    --watch) watch ;;
+    toggle)
+        if [[ $(get night-light-enabled) == true ]]; then
+            gsettings set "$schema" night-light-enabled false
+            notify-send -a nightlight -u low -h string:x-dunst-stack-tag:nightlight $'\U000f0594  Night light off'
+        else
+            gsettings set "$schema" night-light-enabled true
+            notify-send -a nightlight -u low -h string:x-dunst-stack-tag:nightlight $'\U000f0594  Night light on'
+        fi
+        ;;
+    *) echo "usage: nightlight [toggle]" >&2; exit 2 ;;
+esac

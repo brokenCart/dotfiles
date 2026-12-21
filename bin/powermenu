@@ -1,0 +1,37 @@
+#!/usr/bin/env bash
+# Power menu in fuzzel: lock, suspend, log out, reboot, shut down,
+# and switch power mode (power saver / balanced / performance).
+set -u
+
+bus=(busctl --system)
+svc=(org.freedesktop.UPower.PowerProfiles /org/freedesktop/UPower/PowerProfiles org.freedesktop.UPower.PowerProfiles)
+
+current=$("${bus[@]}" get-property "${svc[@]}" ActiveProfile 2>/dev/null | awk -F'"' '{print $2}')
+mark() { [[ $current == "$1" ]] && printf '  (current)'; }
+
+choice=$(printf '%s\n' \
+    $'\U000f033e  Lock' \
+    $'\U000f04b2  Suspend' \
+    $'\U000f0343  Log out' \
+    $'\U000f0709  Reboot' \
+    $'\U000f0425  Shut down' \
+    $'\U000f032a  Power saver'"$(mark power-saver)" \
+    $'\U000f05d1  Balanced'"$(mark balanced)" \
+    $'\U000f04c5  Performance'"$(mark performance)" \
+    | fuzzel --dmenu --prompt "power > " --placeholder "" --lines 8 --width 30) || exit 0
+
+case $choice in
+    *Lock)        swaylock -f ;;
+    *Suspend)     systemctl suspend ;;
+    *"Log out")   swaymsg exit ;;
+    *Reboot)      systemctl reboot ;;
+    *"Shut down") systemctl poweroff ;;
+    *"Power saver"*) profile=power-saver ;;
+    *Balanced*)      profile=balanced ;;
+    *Performance*)   profile=performance ;;
+esac
+
+if [[ -n ${profile:-} ]]; then
+    "${bus[@]}" set-property "${svc[@]}" ActiveProfile s "$profile" \
+        && notify-send -a power -u low -h string:x-dunst-stack-tag:power "Power mode" "$profile"
+fi

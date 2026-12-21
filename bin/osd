@@ -1,0 +1,46 @@
+#!/usr/bin/env bash
+# Change volume or brightness and show the new level as a notification.
+#
+#   osd volume up|down|mute
+#   osd mic mute
+#   osd brightness up|down
+set -u
+
+show() {  # show ICON TEXT [PERCENT]
+    local args=(-a osd -u low -t 1500 -h string:x-dunst-stack-tag:osd)
+    [[ -n ${3:-} ]] && args+=(-h "int:value:$3")
+    notify-send "${args[@]}" "$1  $2"
+}
+
+volume() {  # prints "PERCENT MUTED?" for a wpctl target
+    wpctl get-volume "$1" | awk '{ printf "%d %s\n", $2 * 100 + 0.5, ($3 ? "muted" : "") }'
+}
+
+case ${1:-}:${2:-} in
+    volume:up)   wpctl set-mute @DEFAULT_AUDIO_SINK@ 0; wpctl set-volume -l 1.0 @DEFAULT_AUDIO_SINK@ 5%+ ;;
+    volume:down) wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%- ;;
+    volume:mute) wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle ;;
+    mic:mute)    wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle ;;
+    brightness:up)   brightnessctl -q set 5%+ ;;
+    brightness:down) brightnessctl -q -n1 set 5%- ;;
+    *) echo "usage: osd volume up|down|mute | mic mute | brightness up|down" >&2; exit 2 ;;
+esac
+
+case $1 in
+    volume)
+        read -r pct muted < <(volume @DEFAULT_AUDIO_SINK@)
+        if [[ $muted == muted ]]; then
+            show $'\U000f0581' "muted" 0
+        else
+            show $'\U000f057e' "$pct%" "$pct"
+        fi
+        ;;
+    mic)
+        read -r _ muted < <(volume @DEFAULT_AUDIO_SOURCE@)
+        if [[ $muted == muted ]]; then show $'\U000f036d' "mic muted"; else show $'\U000f036c' "mic on"; fi
+        ;;
+    brightness)
+        pct=$(( $(brightnessctl get) * 100 / $(brightnessctl max) ))
+        show $'\U000f00df' "$pct%" "$pct"
+        ;;
+esac

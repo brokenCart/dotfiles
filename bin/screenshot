@@ -1,0 +1,44 @@
+#!/usr/bin/env bash
+# Take a screenshot, save it to ~/Pictures/Screenshots (named like GNOME's),
+# copy it to the clipboard, and show a notification.
+#
+#   screenshot area     select a region with the mouse
+#   screenshot window   the focused window
+#   screenshot screen   the focused output
+set -euo pipefail
+
+dir="${XDG_PICTURES_DIR:-$HOME/Pictures}/Screenshots"
+mkdir -p "$dir"
+file="$dir/Screenshot From $(date '+%Y-%m-%d %H-%M-%S').png"
+n=1
+while [[ -e $file ]]; do file="${file%.png}"; file="${file% (*)} ($((++n))).png"; done
+
+fail() { notify-send -a screenshot -u normal -h string:x-dunst-stack-tag:screenshot "Screenshot failed" "$1"; exit 1; }
+trap 'fail "Something went wrong taking the screenshot."' ERR
+
+case ${1:-area} in
+    area)
+        geom=$(slurp -d -b '#0f0f0f88' -c '#d0d0d0' -s '#00000000' -w 1) || exit 0
+        grim -g "$geom" "$file"
+        ;;
+    window)
+        geom=$(swaymsg -t get_tree | python3 -Ic 'import json, sys
+def find(n):
+    if n.get("focused") and n.get("pid"):
+        r = n["rect"]; print("%d,%d %dx%d" % (r["x"], r["y"], r["width"], r["height"])); sys.exit()
+    for c in n.get("nodes", []) + n.get("floating_nodes", []): find(c)
+find(json.load(sys.stdin))')
+        [[ -n $geom ]] || fail "No window is focused."
+        grim -g "$geom" "$file"
+        ;;
+    screen)
+        out=$(swaymsg -t get_outputs | python3 -Ic 'import json, sys; print(next(o["name"] for o in json.load(sys.stdin) if o["focused"]))')
+        grim -o "$out" "$file"
+        ;;
+    *)
+        echo "usage: screenshot [area|window|screen]" >&2; exit 2 ;;
+esac
+
+wl-copy --type image/png < "$file"
+notify-send -a screenshot -i "$file" -h string:x-dunst-stack-tag:screenshot \
+    "Screenshot saved" "Copied to clipboard"$'\n'"${file/#$HOME/\~}"

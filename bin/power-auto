@@ -1,0 +1,32 @@
+#!/usr/bin/env bash
+# Switch power mode with the charger: Power Saver on battery, Balanced when
+# plugged in. It only acts when the charger is plugged in or unplugged, so a
+# mode you pick yourself stays until the next change. Started once by sway.
+set -u
+
+ac=""
+for d in /sys/class/power_supply/*; do
+    [[ $(<"$d/type") == Mains ]] && { ac=$d/online; break; }
+done
+[[ -n $ac ]] || exit 0
+
+set_mode() {
+    busctl --system set-property org.freedesktop.UPower.PowerProfiles \
+        /org/freedesktop/UPower/PowerProfiles org.freedesktop.UPower.PowerProfiles \
+        ActiveProfile s "$1" &&
+    notify-send -a power -u low -h string:x-dunst-stack-tag:power "Power mode" "$2"
+}
+
+last=""
+while :; do
+    now=$(<"$ac")
+    if [[ $now != "$last" ]]; then
+        if [[ $now == 1 ]]; then
+            set_mode balanced "Plugged in: balanced"
+        else
+            set_mode power-saver "On battery: power saver"
+        fi
+        last=$now
+    fi
+    sleep 5
+done
