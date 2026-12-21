@@ -302,7 +302,7 @@ client.unfocused        #1c1c1c #0f0f0f #6c6c6c #1c1c1c   #1c1c1c
 client.urgent           #b05050 #0f0f0f #d0d0d0 #b05050   #b05050
 
 # Cursor: same theme and size as GNOME
-seat * xcursor_theme Adwaita 24
+seat * xcursor_theme capitaine-cursors 32
 
 # Don't lock or blank the screen while something is fullscreen (videos, games)
 for_window [all] inhibit_idle fullscreen
