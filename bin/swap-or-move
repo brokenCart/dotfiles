@@ -1,0 +1,46 @@
+#!/usr/bin/python3 -I
+"""Swap the focused window with its neighbour in a direction, or move it that
+way when there is no neighbour (e.g. moving a window below two side-by-side
+windows).
+
+    swap-or-move left|right|up|down
+"""
+import sys
+
+from i3ipc import Connection
+
+DIRECTIONS = ("left", "right", "up", "down")
+
+
+def main():
+    if len(sys.argv) != 2 or sys.argv[1] not in DIRECTIONS:
+        sys.exit(__doc__)
+    direction = sys.argv[1]
+
+    ipc = Connection()
+    me = ipc.get_tree().find_focused()
+    if me is None or me.type == "floating_con":
+        ipc.command(f"move {direction}")
+        return
+
+    ipc.command(f"focus {direction}")
+    other = ipc.get_tree().find_focused()
+
+    same_workspace = (
+        other is not None
+        and other.id != me.id
+        and other.type != "floating_con"
+        and other.workspace() is not None
+        and me.workspace() is not None
+        and other.workspace().id == me.workspace().id
+    )
+    if same_workspace:
+        ipc.command(f"[con_id={other.id}] swap container with con_id {me.id}")
+        ipc.command(f"[con_id={me.id}] focus")
+    else:
+        ipc.command(f"[con_id={me.id}] focus")
+        ipc.command(f"move {direction}")
+
+
+if __name__ == "__main__":
+    main()
