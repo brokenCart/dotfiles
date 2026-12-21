@@ -156,16 +156,26 @@ bindgesture swipe:3:right workspace prev_on_output
     bindsym $mod+Up focus up
     bindsym $mod+Right focus right
 
-    # Move the focused window with the same, but add Shift
-    bindsym $mod+Shift+$left move left
-    bindsym $mod+Shift+$down move down
-    bindsym $mod+Shift+$up move up
-    bindsym $mod+Shift+$right move right
+    # Swap the focused window with its neighbour, or move it that way if
+    # there's no neighbour there: add Shift.
+    # Move it (e.g. into another group of windows): add Ctrl instead.
+    bindsym $mod+Shift+$left exec /home/yatharth/.local/bin/swap-or-move left
+    bindsym $mod+Ctrl+$left move left
+    bindsym $mod+Shift+$down exec /home/yatharth/.local/bin/swap-or-move down
+    bindsym $mod+Ctrl+$down move down
+    bindsym $mod+Shift+$up exec /home/yatharth/.local/bin/swap-or-move up
+    bindsym $mod+Ctrl+$up move up
+    bindsym $mod+Shift+$right exec /home/yatharth/.local/bin/swap-or-move right
+    bindsym $mod+Ctrl+$right move right
     # Ditto, with arrow keys
-    bindsym $mod+Shift+Left move left
-    bindsym $mod+Shift+Down move down
-    bindsym $mod+Shift+Up move up
-    bindsym $mod+Shift+Right move right
+    bindsym $mod+Shift+Left exec /home/yatharth/.local/bin/swap-or-move left
+    bindsym $mod+Ctrl+Left move left
+    bindsym $mod+Shift+Down exec /home/yatharth/.local/bin/swap-or-move down
+    bindsym $mod+Ctrl+Down move down
+    bindsym $mod+Shift+Up exec /home/yatharth/.local/bin/swap-or-move up
+    bindsym $mod+Ctrl+Up move up
+    bindsym $mod+Shift+Right exec /home/yatharth/.local/bin/swap-or-move right
+    bindsym $mod+Ctrl+Right move right
 #
 # Workspaces:
 #
