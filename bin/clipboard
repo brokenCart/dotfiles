@@ -1,0 +1,23 @@
+#!/usr/bin/env bash
+# Clipboard history (cliphist) in fuzzel.
+#
+#   clipboard          pick an entry and copy it
+#   clipboard delete   pick an entry and delete it from the history
+#
+# Cancelling the picker changes nothing.
+set -uo pipefail
+
+case ${1:-} in
+    "")     prompt="clip > " ;;
+    delete) prompt="delete > " ;;
+    *) echo "usage: clipboard [delete]" >&2; exit 2 ;;
+esac
+
+choice=$(cliphist list | fuzzel --dmenu --prompt "$prompt" --placeholder "" --width 60) || exit 0
+[[ -n $choice ]] || exit 0
+
+if [[ ${1:-} == delete ]]; then
+    printf '%s\n' "$choice" | cliphist delete
+else
+    printf '%s' "$choice" | cliphist decode | wl-copy
+fi

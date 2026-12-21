@@ -1,0 +1,28 @@
+#!/usr/bin/env bash
+# Warn when the battery is low: a notification at 10% and a critical one at 5%.
+# Started once by sway; checks every minute.
+set -u
+
+bat=$(find /sys/class/power_supply/ -maxdepth 1 -name 'BAT*' | sort | head -n1)
+[[ -n $bat ]] || exit 0
+warned=100
+
+while :; do
+    cap=$(<"$bat/capacity")
+    status=$(<"$bat/status")
+    if [[ $status != Discharging ]]; then
+        warned=100
+        sleep 60
+        continue
+    fi
+    if (( cap <= 5 && warned > 5 )); then
+        notify-send -a battery -u critical -h string:x-dunst-stack-tag:battery \
+            $'\U000f0083  Battery critical' "$cap% left. Plug in now."
+        warned=5
+    elif (( cap <= 10 && warned > 10 )); then
+        notify-send -a battery -u normal -h string:x-dunst-stack-tag:battery \
+            $'\U000f0083  Battery low' "$cap% left."
+        warned=10
+    fi
+    sleep 60
+done

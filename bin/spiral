@@ -1,0 +1,40 @@
+#!/usr/bin/python3 -I
+"""Dwindle/spiral tiling for sway: each new window takes half of the focused one
+(1 -> 1/2 -> 1/4 -> ...).
+
+Whenever a window gains focus (or opens, or moves), set its next split along
+its longer side: wide windows split side by side, tall windows split top and
+bottom. Floating, fullscreen, and tabbed/stacked windows are left alone.
+Started once by sway with `exec`; it keeps running across `swaymsg reload`.
+"""
+import sys
+
+from i3ipc import Connection, Event
+
+
+def set_split(ipc, _event=None):
+    try:
+        win = ipc.get_tree().find_focused()
+        if win is None or win.type == "floating_con" or win.fullscreen_mode == 1:
+            return
+        parent = win.parent
+        if parent is None or parent.layout in ("tabbed", "stacked"):
+            return
+        want = "splith" if win.rect.width > win.rect.height else "splitv"
+        # Only act when the window's container doesn't already split that way.
+        if parent.layout != want:
+            ipc.command(want)
+    except Exception as exc:  # keep running whatever one event does
+        print(f"spiral: {exc}", file=sys.stderr)
+
+
+def main():
+    ipc = Connection()
+    for event in (Event.WINDOW_FOCUS, Event.WINDOW_NEW, Event.WINDOW_MOVE, Event.WINDOW_FLOATING):
+        ipc.on(event, set_split)
+    set_split(ipc)
+    ipc.main()
+
+
+if __name__ == "__main__":
+    main()

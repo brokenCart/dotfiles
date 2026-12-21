@@ -1,0 +1,48 @@
+# dotfiles
+
+A minimal, monochrome Sway setup for Fedora that keeps working alongside GNOME.
+
+- **Sway**: no gaps, 1px borders, spiral tiling, touchpad gestures, floating dialogs
+- **Waybar**: text and icons only; workspaces, clock, tray, power mode, battery
+- **Fuzzel** launcher, **dunst** notifications, **swaylock** with a blurred wallpaper
+- **Ghostty** terminal with a muted palette; **IBM Plex Mono** (BlexMono Nerd Font) everywhere
+- Shares wallpaper, night light and power mode with GNOME, so changes in either show up in both
+
+## Install
+
+```sh
+git clone https://github.com/brokenCart/dotfiles ~/dotfiles
+~/dotfiles/install.sh
+```
+
+`install.sh` links everything into `~/.config`, `~/.local/bin` and `~`, moving any existing files to `~/.dotfiles-backup/` first.
+
+Packages used: `sway waybar fuzzel dunst swaylock swayidle ghostty grim slurp wl-clipboard cliphist wlsunset brightnessctl playerctl mate-polkit network-manager-applet blueman python3-i3ipc ImageMagick zenity`, plus [BlexMono Nerd Font](https://github.com/ryanoasis/nerd-fonts/releases).
+
+## Keys
+
+| Key | Action |
+|---|---|
+| `Super+Return` | Terminal |
+| `Super+D` | Launcher |
+| `Super+Shift+E` | Power menu (lock, suspend, log out, reboot, shut down, power mode) |
+| `Super+Escape` | Lock |
+| `Super+Shift+V` / `Super+Ctrl+V` | Clipboard history: copy / delete |
+| `Super+Shift+W` | Pick a wallpaper |
+| `Super+N` | Night light on/off |
+| `Print` / `Shift+Print` / `Super+Print` | Screenshot area / screen / window |
+| 3-finger swipe | Next / previous workspace |
+
+## Scripts (`bin/`)
+
+| Script | What it does |
+|---|---|
+| `wallpaper-sync` | Keeps Sway's wallpaper in step with GNOME's; builds the blurred lock-screen image |
+| `nightlight` | Night light that shares GNOME's on/off switch and warmth |
+| `power-auto` | Power Saver on battery, Balanced when plugged in |
+| `powermenu` | Fuzzel power menu |
+| `screenshot` | Screenshots saved to `~/Pictures/Screenshots` and copied to the clipboard |
+| `osd` | Volume and brightness keys with an on-screen level |
+| `clipboard` | Clipboard history picker |
+| `battery-notify` | Warnings at 10% and 5% |
+| `spiral` | Each new window takes half of the focused one |

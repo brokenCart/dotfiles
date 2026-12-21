@@ -1,0 +1,29 @@
+color=0f0f0f
+# Blurred wallpaper, made by wallpaper-sync; the color above shows if it's missing
+image=/home/yatharth/.cache/lockscreen.png
+scaling=fill
+font=BlexMono Nerd Font
+indicator-radius=50
+indicator-thickness=3
+ignore-empty-password
+show-failed-attempts
+
+inside-color=0f0f0f99
+inside-clear-color=0f0f0f99
+inside-ver-color=0f0f0f99
+inside-wrong-color=0f0f0f99
+ring-color=2a2a2a
+ring-clear-color=6c6c6c
+ring-ver-color=d0d0d0
+ring-wrong-color=b05050
+line-color=00000000
+line-clear-color=00000000
+line-ver-color=00000000
+line-wrong-color=00000000
+separator-color=00000000
+key-hl-color=d0d0d0
+bs-hl-color=6c6c6c
+text-color=d0d0d0
+text-clear-color=6c6c6c
+text-ver-color=d0d0d0
+text-wrong-color=b05050

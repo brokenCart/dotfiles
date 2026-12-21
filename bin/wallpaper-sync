@@ -1,0 +1,151 @@
+#!/usr/bin/env bash
+# Keep sway's wallpaper in step with GNOME's.
+#
+# GNOME's settings (org.gnome.desktop.background) are the single source of truth,
+# so a change made on either side shows up on the other:
+#
+#   wallpaper-sync            apply GNOME's wallpaper to sway and (re)start the watcher
+#                             (run from sway's config with exec_always)
+#   wallpaper-sync set FILE   set FILE as the wallpaper for GNOME and sway
+#   wallpaper-sync pick [DIR] choose a wallpaper in a file dialog, then set it
+#   wallpaper-sync apply      apply GNOME's wallpaper to sway once
+#
+# Each time, it also writes a blurred copy to ~/.cache/lockscreen.png for swaylock.
+set -u
+
+self=$(readlink -f "$0")
+pidfile="${XDG_RUNTIME_DIR:-/tmp}/wallpaper-sync.pid"
+
+bg_get() { gsettings get org.gnome.desktop.background "$1" | sed "s/^'//; s/'$//"; }
+
+# Turn a file:// URI into a path, decoding %XX escapes.
+uri_to_path() {
+    local p=${1#file://}
+    printf '%b' "${p//%/\\x}"
+}
+
+# GNOME's bundled wallpapers are XML files listing light/dark images: pick one.
+resolve_xml() {
+    local xml=$1 dark=$2 f=""
+    if [[ $dark == 1 ]]; then
+        f=$(grep -oP '<dark>\K[^<]+' "$xml" | head -n1)
+    fi
+    [[ -z $f ]] && f=$(grep -oP '<(light|file|size[^>]*)>\K[^<]+\.(png|jpe?g|webp|svg|jxl)' "$xml" | head -n1)
+    printf '%s' "$f"
+}
+
+# GNOME's #RRRRGGGGBBBB (16 bits a channel) to sway's #RRGGBB.
+to_rgb() {
+    local c=${1#\#}
+    if (( ${#c} == 12 )); then
+        printf '#%s%s%s' "${c:0:2}" "${c:4:2}" "${c:8:2}"
+    else
+        printf '#%s' "${c:0:6}"
+    fi
+}
+
+apply() {
+    local dark=0 key=picture-uri uri path mode color
+    if [[ $(gsettings get org.gnome.desktop.interface color-scheme) == *prefer-dark* ]]; then
+        dark=1
+        key=picture-uri-dark
+    fi
+    uri=$(bg_get "$key")
+    [[ -z $uri ]] && uri=$(bg_get picture-uri)
+    path=$(uri_to_path "$uri")
+    [[ $path == *.xml && -f $path ]] && path=$(resolve_xml "$path" "$dark")
+
+    color=$(to_rgb "$(bg_get primary-color)")
+    case $(bg_get picture-options) in
+        zoom|spanned) mode=fill ;;
+        scaled)       mode=fit ;;
+        stretched)    mode=stretch ;;
+        centered)     mode=center ;;
+        wallpaper)    mode=tile ;;
+        none)         mode=none ;;
+        *)            mode=fill ;;
+    esac
+
+    if [[ $mode == none || -z $path || ! -f $path ]]; then
+        swaymsg -q output '*' bg "$color" solid_color
+        lock_image "" "$color" &
+    else
+        swaymsg -q output '*' bg "$path" "$mode" "$color"
+        lock_image "$path" "$color" &
+    fi
+}
+
+# Blurred, darkened copy of the wallpaper for the lock screen (swaylock's
+# config points at it). Written to a temp file first so swaylock never sees a
+# half-written image.
+lock_image() {
+    local src=$1 color=$2 out="${XDG_CACHE_HOME:-$HOME/.cache}/lockscreen.png" size tmp
+    mkdir -p "${out%/*}"
+    size=$(swaymsg -t get_outputs 2>/dev/null | python3 -Ic 'import json, sys
+o = max(json.load(sys.stdin), key=lambda o: o["rect"]["width"] * o["rect"]["height"])
+m = o["current_mode"]; print("%dx%d" % (m["width"], m["height"]))' 2>/dev/null)
+    [[ -n $size ]] || size=1920x1080
+    tmp="$out.tmp.$$.png"
+    if [[ -n $src ]]; then
+        magick "$src[0]" -resize "$size^" -gravity center -extent "$size" \
+            -blur 0x20 -fill '#0f0f0f' -colorize 45% "$tmp" 2>/dev/null
+    else
+        magick -size "$size" "xc:$color" "$tmp" 2>/dev/null
+    fi && mv -f "$tmp" "$out" || rm -f "$tmp"
+}
+
+watch() {
+    echo $$ > "$pidfile"
+    dconf watch /org/gnome/desktop/ | while read -r line; do
+        case $line in
+            /org/gnome/desktop/background/*|/org/gnome/desktop/interface/color-scheme)
+                apply ;;
+        esac
+    done
+}
+
+stop_watcher() {
+    [[ -f $pidfile ]] || return 0
+    local pid
+    pid=$(<"$pidfile")
+    # The watcher leads its own process group, so this also stops `dconf watch`.
+    [[ -n $pid ]] && kill -- "-$pid" 2>/dev/null
+    rm -f "$pidfile"
+}
+
+case ${1:-} in
+    "")
+        apply
+        stop_watcher
+        setsid -f "$self" --watch >/dev/null 2>&1
+        ;;
+    --watch)
+        watch
+        ;;
+    apply)
+        apply
+        ;;
+    set)
+        file=${2:?usage: wallpaper-sync set FILE}
+        file=$(readlink -f "$file")
+        [[ -f $file ]] || { echo "wallpaper-sync: no such file: $2" >&2; exit 1; }
+        uri=$(python3 -Ic 'import sys, pathlib; print(pathlib.Path(sys.argv[1]).as_uri())' "$file")
+        gsettings set org.gnome.desktop.background picture-uri "$uri"
+        gsettings set org.gnome.desktop.background picture-uri-dark "$uri"
+        # The watcher picks this up in sway; apply directly too in case it isn't running.
+        [[ -n ${SWAYSOCK:-} ]] && apply
+        ;;
+    pick)
+        dir=${2:-$HOME/Pictures/Wallpapers}
+        [[ -d $dir ]] || dir=$HOME/Pictures
+        file=$(zenity --file-selection --title="Choose a wallpaper" \
+            --filename="$dir/" \
+            --file-filter="Images | *.png *.jpg *.jpeg *.webp *.jxl *.svg *.PNG *.JPG *.JPEG" \
+            --file-filter="All files | *") || exit 0
+        exec "$self" set "$file"
+        ;;
+    *)
+        sed -n '2,14s/^# \{0,1\}//p' "$self" >&2
+        exit 2
+        ;;
+esac
