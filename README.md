@@ -17,7 +17,17 @@ git clone https://github.com/brokenCart/dotfiles ~/dotfiles
 
 `install.sh` links everything into `~/.config`, `~/.local/bin` and `~`, moving any existing files to `~/.dotfiles-backup/` first.
 
-Packages used: `sway waybar fuzzel dunst swaylock swayidle ghostty grim slurp wl-clipboard cliphist wlsunset brightnessctl playerctl mate-polkit network-manager-applet blueman python3-i3ipc ImageMagick zenity`, plus [BlexMono Nerd Font](https://github.com/ryanoasis/nerd-fonts/releases).
+Packages used:
+
+- **Desktop:** `sway waybar fuzzel dunst swaylock swayidle ghostty grim slurp wl-clipboard cliphist wlsunset brightnessctl playerctl mate-polkit network-manager-applet blueman python3-i3ipc ImageMagick zenity libnotify tuned-ppd wireplumber`
+- **Portals and keys:** `xdg-desktop-portal-gtk xdg-desktop-portal-wlr oo7-daemon oo7-portal gcr`
+- **Theme:** `adw-gtk3-theme adwaita-sans-fonts`
+- **Neovim:** `neovim git gcc make ripgrep fd-find tree-sitter-cli clang-tools-extra`, plus Node.js for some language servers. Plugins and most servers install themselves on first start. Go and Rust support need their own toolchains.
+- **Viewers:** `mpv imv zathura zathura-pdf-mupdf` (default apps aren't set by `install.sh`)
+
+Not packaged by Fedora: [BlexMono Nerd Font](https://github.com/ryanoasis/nerd-fonts/releases), and the [Capitaine cursors](https://github.com/keeferrourke/capitaine-cursors), which go in `~/.local/share/icons/capitaine-cursors`.
+
+`config/mpv` uses VA-API video decoding, and `config/wireplumber` targets Intel SOF audio; adjust them for other hardware.
 
 ## Keys
 
@@ -31,6 +41,8 @@ Packages used: `sway waybar fuzzel dunst swaylock swayidle ghostty grim slurp wl
 | `Super+Shift+W` | Pick a wallpaper |
 | `Super+N` | Night light on/off |
 | `Print` / `Shift+Print` / `Super+Print` | Screenshot area / screen / window |
+| `Super+Shift+direction` | Swap with the neighbouring window, or move if there is none |
+| `Super+Ctrl+direction` | Move the window |
 | 3-finger swipe | Next / previous workspace |
 
 ## Scripts (`bin/`)
@@ -46,3 +58,4 @@ Packages used: `sway waybar fuzzel dunst swaylock swayidle ghostty grim slurp wl
 | `clipboard` | Clipboard history picker |
 | `battery-notify` | Warnings at 10% and 5% |
 | `spiral` | Each new window takes half of the focused one |
+| `swap-or-move` | Swaps a window with its neighbour, or moves it if there is none |

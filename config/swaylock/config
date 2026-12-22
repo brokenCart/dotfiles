@@ -1,6 +1,6 @@
 color=0f0f0f
 # Blurred wallpaper, made by wallpaper-sync; the color above shows if it's missing
-image=/home/yatharth/.cache/lockscreen.png
+image=$HOME/.cache/lockscreen.png
 scaling=fill
 font=BlexMono Nerd Font
 indicator-radius=50
