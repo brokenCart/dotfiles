@@ -31,7 +31,7 @@ exec_always /home/yatharth/.local/bin/wallpaper-sync
 exec_always gsettings set org.gnome.desktop.interface gtk-theme 'adw-gtk3-dark'
 exec_always gsettings set org.gnome.desktop.interface color-scheme 'prefer-dark'
 exec_always gsettings set org.gnome.desktop.interface accent-color 'slate'
-exec_always gsettings set org.gnome.desktop.interface font-name 'BlexMono Nerd Font 11'
+exec_always gsettings set org.gnome.desktop.interface font-name 'Adwaita Sans 11'
 exec_always gsettings set org.gnome.desktop.wm.preferences button-layout ':'
 
 # Notifications
