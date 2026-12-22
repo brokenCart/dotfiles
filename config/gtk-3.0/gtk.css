@@ -1,0 +1,58 @@
+/* Desktop palette for GTK apps (file picker, Blueman, nm-applet...),
+ * matching sway, waybar, dunst, fuzzel and ghostty.
+ * Needs the adw-gtk3-dark theme, which reads these libadwaita colour names
+ * (libadwaita apps read them from gtk-4.0/gtk.css, a copy of this file). */
+
+@define-color accent_color        #d0d0d0;
+@define-color accent_bg_color     #3a3a3a;
+@define-color accent_fg_color     #e8e8e8;
+
+@define-color destructive_color    #c86464;
+@define-color destructive_bg_color #b05050;
+@define-color destructive_fg_color #e8e8e8;
+@define-color success_color        #8fb07c;
+@define-color success_bg_color     #7a9a6a;
+@define-color warning_color        #d8b468;
+@define-color warning_bg_color     #c8a050;
+@define-color error_color          #c86464;
+@define-color error_bg_color       #b05050;
+
+@define-color window_bg_color     #0f0f0f;
+@define-color window_fg_color     #d0d0d0;
+@define-color view_bg_color       #121212;
+@define-color view_fg_color       #d0d0d0;
+@define-color dialog_bg_color     #0f0f0f;
+@define-color dialog_fg_color     #d0d0d0;
+@define-color popover_bg_color    #1c1c1c;
+@define-color popover_fg_color    #d0d0d0;
+@define-color card_bg_color       #1c1c1c;
+@define-color card_fg_color       #d0d0d0;
+@define-color card_shade_color    rgba(0, 0, 0, 0.36);
+
+@define-color headerbar_bg_color       #0f0f0f;
+@define-color headerbar_fg_color       #d0d0d0;
+@define-color headerbar_border_color   #2a2a2a;
+@define-color headerbar_backdrop_color #0f0f0f;
+@define-color headerbar_shade_color    #2a2a2a;
+
+@define-color sidebar_bg_color          #141414;
+@define-color sidebar_fg_color          #d0d0d0;
+@define-color sidebar_backdrop_color    #141414;
+@define-color sidebar_shade_color       #2a2a2a;
+@define-color secondary_sidebar_bg_color #121212;
+@define-color secondary_sidebar_fg_color #d0d0d0;
+
+@define-color borders #2a2a2a;
+
+/* Square corners and no drop shadows, like the rest of the desktop
+ * (sway draws the 1px window border). */
+window, decoration, headerbar, .titlebar, button, entry, spinbutton,
+combobox, popover, popover > contents, menu, .menu, tooltip, .card,
+list, listview, treeview, notebook, frame, scrolledwindow, infobar,
+messagedialog, .dialog-action-area button {
+    border-radius: 0;
+}
+decoration, decoration:backdrop { box-shadow: none; }
+
+/* Selected rows and text like ghostty's selection. */
+*:selected, selection { background-color: #2a2a2a; color: #e8e8e8; }
