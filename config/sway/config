@@ -26,6 +26,14 @@ set $menu env SSH_AUTH_SOCK=/run/user/1000/gcr/ssh fuzzel
 # GNOME Settings or `wallpaper-sync set FILE`.
 exec_always /home/yatharth/.local/bin/wallpaper-sync
 
+# GTK look (file picker, Blueman...): GTK on Wayland reads these from
+# gsettings, not settings.ini. Colours are in ~/.config/gtk-{3,4}.0/gtk.css.
+exec_always gsettings set org.gnome.desktop.interface gtk-theme 'adw-gtk3-dark'
+exec_always gsettings set org.gnome.desktop.interface color-scheme 'prefer-dark'
+exec_always gsettings set org.gnome.desktop.interface accent-color 'slate'
+exec_always gsettings set org.gnome.desktop.interface font-name 'BlexMono Nerd Font 11'
+exec_always gsettings set org.gnome.desktop.wm.preferences button-layout ':'
+
 # Notifications
 exec dunst
 
