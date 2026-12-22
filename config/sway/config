@@ -70,7 +70,8 @@ exec /home/yatharth/.local/bin/spiral
 exec swayidle -w \
          timeout 600 'swaylock -f' \
          timeout 900 'swaymsg "output * power off"' resume 'swaymsg "output * power on"' \
-         before-sleep 'swaylock -f'
+         before-sleep 'swaylock -f' \
+         lock 'swaylock -f'
 #
 # This will lock your screen after 300 seconds of inactivity, then turn off
 # your displays after another 300 seconds, and turn your screens back on when
@@ -330,7 +331,7 @@ for_window [window_role="pop-up"] floating enable
 for_window [window_role="bubble"] floating enable
 for_window [window_role="dialog"] floating enable
 for_window [window_type="dialog"] floating enable
-for_window [title="^(Open|Save|Select|Choose)( File| Files| Folder| As| a wallpaper)?.*"] floating enable
+for_window [title="^(Open|Save|Select|Choose)( File| Files| Folder| As| a wallpaper)?$"] floating enable
 for_window [title="^Picture-in-Picture$"] floating enable, sticky enable
 for_window [app_id="^(org\.pulseaudio\.)?pavucontrol$"] floating enable, resize set 800 550
 for_window [app_id="blueman-manager"] floating enable, resize set 700 500
@@ -342,6 +343,6 @@ for_window [app_id="^org\.gnome\.Calculator$"] floating enable
 for_window [app_id="^xdg-desktop-portal-gtk$"] floating enable
 for_window [app_id="^com\.cloudflare\.(WarpTaskbar|warp)"] floating enable
 for_window [app_id="^org\.easycoding\.TunedSwitcher$"] floating enable
-for_window [app_id="^firefox$" title="^(About Mozilla Firefox|Library|Firefox — Sharing Indicator)$"] floating enable
+for_window [app_id="^(org\.mozilla\.)?firefox$" title="^(About Mozilla Firefox|Library|Firefox — Sharing Indicator)$"] floating enable
 
 include /etc/sway/config.d/*
