@@ -15,16 +15,16 @@ set $up k
 set $right l
 # Your preferred terminal emulator
 # Both carry GNOME's SSH agent socket, which sway itself doesn't pass on
-set $term env SSH_AUTH_SOCK=/run/user/1000/gcr/ssh ghostty
+set $term env SSH_AUTH_SOCK=$XDG_RUNTIME_DIR/gcr/ssh ghostty
 # Your preferred application launcher
-set $menu env SSH_AUTH_SOCK=/run/user/1000/gcr/ssh fuzzel
+set $menu env SSH_AUTH_SOCK=$XDG_RUNTIME_DIR/gcr/ssh fuzzel
 
 ### Output configuration
 #
 # Default wallpaper (more resolutions are available in /usr/share/backgrounds/sway/)
 # Wallpaper follows GNOME (org.gnome.desktop.background); change it with
 # GNOME Settings or `wallpaper-sync set FILE`.
-exec_always /home/yatharth/.local/bin/wallpaper-sync
+exec_always $HOME/.local/bin/wallpaper-sync
 
 # GTK look (file picker, Blueman...): GTK on Wayland reads these from
 # gsettings, not settings.ini. Colours are in ~/.config/gtk-{3,4}.0/gtk.css.
@@ -46,12 +46,12 @@ exec nm-applet --indicator
 exec blueman-applet
 exec warp-taskbar
 exec wl-paste --watch cliphist store
-exec /home/yatharth/.local/bin/battery-notify
-exec /home/yatharth/.local/bin/power-auto
-exec_always /home/yatharth/.local/bin/nightlight
+exec $HOME/.local/bin/battery-notify
+exec $HOME/.local/bin/power-auto
+exec_always $HOME/.local/bin/nightlight
 
 # Spiral/dwindle tiling: each new window takes half of the focused one
-exec /home/yatharth/.local/bin/spiral
+exec $HOME/.local/bin/spiral
 #
 # Example configuration:
 #
@@ -124,7 +124,7 @@ bindgesture swipe:3:right workspace prev_on_output
     bindsym $mod+Escape exec swaylock -f
 
     # Pick a wallpaper (synced with GNOME)
-    bindsym $mod+Shift+w exec /home/yatharth/.local/bin/wallpaper-sync pick
+    bindsym $mod+Shift+w exec $HOME/.local/bin/wallpaper-sync pick
 
     # Kill focused window
     bindsym $mod+Shift+q kill
@@ -143,14 +143,14 @@ bindgesture swipe:3:right workspace prev_on_output
     bindsym $mod+Shift+c reload
 
     # Exit sway (logs you out of your Wayland session)
-    bindsym $mod+Shift+e exec /home/yatharth/.local/bin/powermenu
+    bindsym $mod+Shift+e exec $HOME/.local/bin/powermenu
 
     # Clipboard history
-    bindsym $mod+Shift+v exec /home/yatharth/.local/bin/clipboard
-    bindsym $mod+Ctrl+v exec /home/yatharth/.local/bin/clipboard delete
+    bindsym $mod+Shift+v exec $HOME/.local/bin/clipboard
+    bindsym $mod+Ctrl+v exec $HOME/.local/bin/clipboard delete
 
     # Night light on/off (shared with GNOME)
-    bindsym $mod+n exec /home/yatharth/.local/bin/nightlight toggle
+    bindsym $mod+n exec $HOME/.local/bin/nightlight toggle
 #
 # Moving around:
 #
@@ -168,22 +168,22 @@ bindgesture swipe:3:right workspace prev_on_output
     # Swap the focused window with its neighbour, or move it that way if
     # there's no neighbour there: add Shift.
     # Move it (e.g. into another group of windows): add Ctrl instead.
-    bindsym $mod+Shift+$left exec /home/yatharth/.local/bin/swap-or-move left
+    bindsym $mod+Shift+$left exec $HOME/.local/bin/swap-or-move left
     bindsym $mod+Ctrl+$left move left
-    bindsym $mod+Shift+$down exec /home/yatharth/.local/bin/swap-or-move down
+    bindsym $mod+Shift+$down exec $HOME/.local/bin/swap-or-move down
     bindsym $mod+Ctrl+$down move down
-    bindsym $mod+Shift+$up exec /home/yatharth/.local/bin/swap-or-move up
+    bindsym $mod+Shift+$up exec $HOME/.local/bin/swap-or-move up
     bindsym $mod+Ctrl+$up move up
-    bindsym $mod+Shift+$right exec /home/yatharth/.local/bin/swap-or-move right
+    bindsym $mod+Shift+$right exec $HOME/.local/bin/swap-or-move right
     bindsym $mod+Ctrl+$right move right
     # Ditto, with arrow keys
-    bindsym $mod+Shift+Left exec /home/yatharth/.local/bin/swap-or-move left
+    bindsym $mod+Shift+Left exec $HOME/.local/bin/swap-or-move left
     bindsym $mod+Ctrl+Left move left
-    bindsym $mod+Shift+Down exec /home/yatharth/.local/bin/swap-or-move down
+    bindsym $mod+Shift+Down exec $HOME/.local/bin/swap-or-move down
     bindsym $mod+Ctrl+Down move down
-    bindsym $mod+Shift+Up exec /home/yatharth/.local/bin/swap-or-move up
+    bindsym $mod+Shift+Up exec $HOME/.local/bin/swap-or-move up
     bindsym $mod+Ctrl+Up move up
-    bindsym $mod+Shift+Right exec /home/yatharth/.local/bin/swap-or-move right
+    bindsym $mod+Shift+Right exec $HOME/.local/bin/swap-or-move right
     bindsym $mod+Ctrl+Right move right
 #
 # Workspaces:
@@ -277,10 +277,10 @@ bindsym $mod+r mode "resize"
 # Utilities:
 #
     # Special keys to adjust volume via PulseAudio
-    bindsym --locked XF86AudioMute exec /home/yatharth/.local/bin/osd volume mute
-    bindsym --locked XF86AudioLowerVolume exec /home/yatharth/.local/bin/osd volume down
-    bindsym --locked XF86AudioRaiseVolume exec /home/yatharth/.local/bin/osd volume up
-    bindsym --locked XF86AudioMicMute exec /home/yatharth/.local/bin/osd mic mute
+    bindsym --locked XF86AudioMute exec $HOME/.local/bin/osd volume mute
+    bindsym --locked XF86AudioLowerVolume exec $HOME/.local/bin/osd volume down
+    bindsym --locked XF86AudioRaiseVolume exec $HOME/.local/bin/osd volume up
+    bindsym --locked XF86AudioMicMute exec $HOME/.local/bin/osd mic mute
 
     # Special keys to control media via playerctl
     bindsym --locked XF86AudioPlay exec playerctl play-pause
@@ -290,13 +290,13 @@ bindsym $mod+r mode "resize"
     bindsym --locked XF86AudioStop exec playerctl stop
 
     # Special keys to adjust brightness via brightnessctl
-    bindsym --locked XF86MonBrightnessDown exec /home/yatharth/.local/bin/osd brightness down
-    bindsym --locked XF86MonBrightnessUp exec /home/yatharth/.local/bin/osd brightness up
+    bindsym --locked XF86MonBrightnessDown exec $HOME/.local/bin/osd brightness down
+    bindsym --locked XF86MonBrightnessUp exec $HOME/.local/bin/osd brightness up
 
     # Screenshots: saved to ~/Pictures/Screenshots and copied to the clipboard
-    bindsym Print exec /home/yatharth/.local/bin/screenshot area
-    bindsym Shift+Print exec /home/yatharth/.local/bin/screenshot screen
-    bindsym $mod+Print exec /home/yatharth/.local/bin/screenshot window
+    bindsym Print exec $HOME/.local/bin/screenshot area
+    bindsym Shift+Print exec $HOME/.local/bin/screenshot screen
+    bindsym $mod+Print exec $HOME/.local/bin/screenshot window
 
 #
 # Status Bar:
