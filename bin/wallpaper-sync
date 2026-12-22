@@ -85,7 +85,7 @@ lock_image() {
 o = max(json.load(sys.stdin), key=lambda o: o["rect"]["width"] * o["rect"]["height"])
 m = o["current_mode"]; print("%dx%d" % (m["width"], m["height"]))' 2>/dev/null)
     [[ -n $size ]] || size=1920x1080
-    tmp="$out.tmp.$$.png"
+    tmp="$out.tmp.$BASHPID.png"
     if [[ -n $src ]]; then
         magick "$src[0]" -resize "$size^" -gravity center -extent "$size" \
             -blur 0x20 -fill '#0f0f0f' -colorize 45% "$tmp" 2>/dev/null
