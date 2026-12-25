@@ -2,7 +2,7 @@ color=0f0f0f
 # Blurred wallpaper, made by wallpaper-sync; the color above shows if it's missing
 image=$HOME/.cache/lockscreen.png
 scaling=fill
-font=BlexMono Nerd Font
+font=CaskaydiaCove Nerd Font
 indicator-radius=50
 indicator-thickness=3
 ignore-empty-password

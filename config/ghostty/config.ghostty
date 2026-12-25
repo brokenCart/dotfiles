@@ -54,8 +54,8 @@
 # ==========================
 # My settings
 # ==========================
-font-family = BlexMono Nerd Font Mono
-font-size = 13
+font-family = CaskaydiaCove Nerd Font Mono
+font-size = 10.4
 background = #0f0f0f
 background-opacity = 0.9
 foreground = #d0d0d0

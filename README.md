@@ -5,7 +5,7 @@ A minimal, monochrome Sway setup for Fedora that keeps working alongside GNOME.
 - **Sway**: no gaps, 1px borders, spiral tiling, touchpad gestures, floating dialogs
 - **Waybar**: text and icons only; workspaces, clock, tray, power mode, battery
 - **Fuzzel** launcher, **dunst** notifications, **swaylock** with a blurred wallpaper
-- **Ghostty** terminal with a muted palette; **IBM Plex Mono** (BlexMono Nerd Font) everywhere
+- **Ghostty** terminal with a muted palette; **Cascadia Code** (CaskaydiaCove Nerd Font) everywhere
 - Shares wallpaper, night light and power mode with GNOME, so changes in either show up in both
 
 ## Install
@@ -25,7 +25,7 @@ Packages used:
 - **Neovim:** `neovim git gcc make ripgrep fd-find tree-sitter-cli clang-tools-extra`, plus Node.js for some language servers. Plugins and most servers install themselves on first start. Go and Rust support need their own toolchains.
 - **Viewers:** `mpv imv zathura zathura-pdf-mupdf` (default apps aren't set by `install.sh`)
 
-Not packaged by Fedora: [BlexMono Nerd Font](https://github.com/ryanoasis/nerd-fonts/releases), and the [Capitaine cursors](https://github.com/keeferrourke/capitaine-cursors), which go in `~/.local/share/icons/capitaine-cursors`.
+Not packaged by Fedora: [CaskaydiaCove Nerd Font](https://github.com/ryanoasis/nerd-fonts/releases), and the [Capitaine cursors](https://github.com/keeferrourke/capitaine-cursors), which go in `~/.local/share/icons/capitaine-cursors`.
 
 `config/mpv` uses VA-API video decoding, and `config/wireplumber` targets Intel SOF audio; adjust them for other hardware.
 

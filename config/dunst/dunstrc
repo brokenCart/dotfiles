@@ -1,5 +1,5 @@
 [global]
-    font = BlexMono Nerd Font 11
+    font = CaskaydiaCove Nerd Font 8.8
     origin = top-right
     offset = (10, 10)
     width = 320
