@@ -29,6 +29,8 @@ Not packaged by Fedora: [CaskaydiaCove Nerd Font](https://github.com/ryanoasis/n
 
 `config/mpv` uses VA-API video decoding, and `config/wireplumber` targets Intel SOF audio; adjust them for other hardware.
 
+`config/sway/config` sets the laptop screen (`eDP-1`) to 125% scale, and the font, bar and cursor sizes are chosen to suit it. For another screen, change the `output` line; at 100%, multiply the Sway, GTK, Waybar, Ghostty, dunst and fuzzel sizes by 1.25.
+
 ## Keys
 
 | Key | Action |
