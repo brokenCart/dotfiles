@@ -21,6 +21,8 @@ set $menu env SSH_AUTH_SOCK=$XDG_RUNTIME_DIR/gcr/ssh fuzzel
 
 ### Output configuration
 #
+output eDP-1 scale 1.25
+#
 # Default wallpaper (more resolutions are available in /usr/share/backgrounds/sway/)
 # Wallpaper follows GNOME (org.gnome.desktop.background); change it with
 # GNOME Settings or `wallpaper-sync set FILE`.
@@ -32,6 +34,8 @@ exec_always gsettings set org.gnome.desktop.interface gtk-theme 'adw-gtk3-dark'
 exec_always gsettings set org.gnome.desktop.interface color-scheme 'prefer-dark'
 exec_always gsettings set org.gnome.desktop.interface accent-color 'slate'
 exec_always gsettings set org.gnome.desktop.interface font-name 'Adwaita Sans 11'
+exec_always gsettings set org.gnome.desktop.interface document-font-name 'Adwaita Sans 11'
+exec_always gsettings set org.gnome.desktop.interface monospace-font-name 'JetBrainsMono Nerd Font Mono 11'
 exec_always gsettings set org.gnome.desktop.wm.preferences button-layout ':'
 
 # Notifications
