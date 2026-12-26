@@ -1,0 +1,25 @@
+#!/usr/bin/env bash
+# Find a file or folder in the home directory with fuzzel and open it in
+# its default app.
+#
+# Hidden and git-ignored files are left out, as are package folders. The
+# name comes first in each row so long paths don't push it out of view.
+set -uo pipefail
+
+cd || exit 1
+
+choice=$(fd --type f --type d --strip-cwd-prefix --exclude /go/pkg --exclude node_modules \
+    | awk '{
+        path = $0
+        slash = sub(/\/$/, "") ? "/" : ""
+        name = $0; sub(/.*\//, "", name)
+        dir = substr($0, 1, length($0) - length(name))
+        print name slash "\t~/" dir "\t" path
+    }' \
+    | sort -f \
+    | fuzzel --dmenu --only-match --prompt "find > " --placeholder "" --width 70 \
+        --with-nth '{1}   {2}' --accept-nth 3 "$@") || exit 0
+[[ -n $choice ]] || exit 0
+
+gio open "$HOME/$choice" \
+    || notify-send -a find-file "Couldn't open file" "$choice"

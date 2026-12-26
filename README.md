@@ -19,7 +19,7 @@ git clone https://github.com/brokenCart/dotfiles ~/dotfiles
 
 Packages used:
 
-- **Desktop:** `sway waybar fuzzel dunst swaylock swayidle ghostty grim slurp wl-clipboard cliphist wlsunset brightnessctl playerctl mate-polkit network-manager-applet blueman python3-i3ipc ImageMagick zenity libnotify tuned-ppd wireplumber`
+- **Desktop:** `sway waybar fuzzel dunst swaylock swayidle ghostty grim slurp wl-clipboard cliphist wlsunset brightnessctl playerctl mate-polkit network-manager-applet blueman python3-i3ipc ImageMagick zenity libnotify tuned-ppd wireplumber fd-find`
 - **Portals and keys:** `xdg-desktop-portal-gtk xdg-desktop-portal-wlr oo7-daemon oo7-portal gcr`
 - **Theme:** `adw-gtk3-theme adwaita-sans-fonts`
 - **Neovim:** `neovim git gcc make ripgrep fd-find tree-sitter-cli clang-tools-extra`, plus Node.js for some language servers. Plugins and most servers install themselves on first start. Go and Rust support need their own toolchains.
@@ -37,6 +37,7 @@ Not packaged by Fedora: [CaskaydiaCove Nerd Font](https://github.com/ryanoasis/n
 |---|---|
 | `Super+Return` | Terminal |
 | `Super+D` | Launcher |
+| `Super+Shift+D` | Find a file or folder and open it |
 | `Super+Shift+E` | Power menu (lock, suspend, log out, reboot, shut down, power mode) |
 | `Super+Escape` | Lock |
 | `Super+Shift+V` / `Super+Ctrl+V` | Clipboard history: copy / delete |
@@ -58,6 +59,7 @@ Not packaged by Fedora: [CaskaydiaCove Nerd Font](https://github.com/ryanoasis/n
 | `screenshot` | Screenshots saved to `~/Pictures/Screenshots` and copied to the clipboard |
 | `osd` | Volume and brightness keys with an on-screen level |
 | `clipboard` | Clipboard history picker |
+| `find-file` | Fuzzel file search in the home folder |
 | `battery-notify` | Warnings at 10% and 5% |
 | `spiral` | Each new window takes half of the focused one |
 | `swap-or-move` | Swaps a window with its neighbour, or moves it if there is none |
