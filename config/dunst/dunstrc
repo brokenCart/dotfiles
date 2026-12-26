@@ -1,5 +1,5 @@
 [global]
-    font = CaskaydiaCove Nerd Font 8.8
+    font = CaskaydiaCove Nerd Font 11
     origin = top-right
     offset = (10, 10)
     width = 320

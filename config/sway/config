@@ -21,7 +21,6 @@ set $menu env SSH_AUTH_SOCK=$XDG_RUNTIME_DIR/gcr/ssh fuzzel
 
 ### Output configuration
 #
-# 125% scale; font sizes here and in the app configs are divided by 1.25 to match
 output eDP-1 scale 1.25
 #
 # Default wallpaper (more resolutions are available in /usr/share/backgrounds/sway/)
@@ -34,9 +33,9 @@ exec_always $HOME/.local/bin/wallpaper-sync
 exec_always gsettings set org.gnome.desktop.interface gtk-theme 'adw-gtk3-dark'
 exec_always gsettings set org.gnome.desktop.interface color-scheme 'prefer-dark'
 exec_always gsettings set org.gnome.desktop.interface accent-color 'slate'
-exec_always gsettings set org.gnome.desktop.interface font-name 'Adwaita Sans 8.8'
-exec_always gsettings set org.gnome.desktop.interface document-font-name 'Adwaita Sans 9.6'
-exec_always gsettings set org.gnome.desktop.interface monospace-font-name 'CaskaydiaCove Nerd Font Mono 8.8'
+exec_always gsettings set org.gnome.desktop.interface font-name 'Adwaita Sans 11'
+exec_always gsettings set org.gnome.desktop.interface document-font-name 'Adwaita Sans 11'
+exec_always gsettings set org.gnome.desktop.interface monospace-font-name 'CaskaydiaCove Nerd Font Mono 11'
 exec_always gsettings set org.gnome.desktop.interface cursor-size 26
 exec_always gsettings set org.gnome.desktop.wm.preferences button-layout ':'
 
@@ -313,7 +312,7 @@ bar {
 }
 
 ### Appearance (minimal, monochrome)
-font pango:CaskaydiaCove Nerd Font 8.8
+font pango:CaskaydiaCove Nerd Font 11
 default_border pixel 1
 default_floating_border pixel 1
 titlebar_padding 1
