@@ -19,7 +19,7 @@ git clone https://github.com/brokenCart/dotfiles ~/dotfiles
 
 Packages used:
 
-- **Desktop:** `sway waybar fuzzel dunst swaylock swayidle ghostty grim slurp wl-clipboard cliphist wlsunset brightnessctl playerctl mate-polkit network-manager-applet blueman python3-i3ipc ImageMagick zenity libnotify tuned-ppd wireplumber fd-find`
+- **Desktop:** `sway waybar fuzzel dunst swaylock swayidle ghostty grim slurp wf-recorder wl-clipboard cliphist wlsunset brightnessctl playerctl mate-polkit network-manager-applet blueman python3-i3ipc ImageMagick zenity libnotify tuned-ppd wireplumber fd-find`
 - **Portals and keys:** `xdg-desktop-portal-gtk xdg-desktop-portal-wlr oo7-daemon oo7-portal gcr`
 - **Theme:** `adw-gtk3-theme adwaita-sans-fonts`
 - **Viewers:** `mpv imv zathura zathura-pdf-mupdf` (default apps aren't set by `install.sh`)
@@ -43,6 +43,7 @@ Not packaged by Fedora: [JetBrainsMono Nerd Font](https://github.com/ryanoasis/n
 | `Super+Shift+W` | Pick a wallpaper |
 | `Super+N` | Night light on/off |
 | `Print` / `Shift+Print` / `Super+Print` | Screenshot area / screen / window |
+| `Ctrl+Print` | Record an area with sound; press again to stop |
 | `Super+Shift+direction` | Swap with the neighbouring window, or move if there is none |
 | `Super+Ctrl+direction` | Move the window |
 | 3-finger swipe | Next / previous workspace |
@@ -56,6 +57,7 @@ Not packaged by Fedora: [JetBrainsMono Nerd Font](https://github.com/ryanoasis/n
 | `power-auto` | Power Saver on battery, Balanced when plugged in |
 | `powermenu` | Fuzzel power menu |
 | `screenshot` | Screenshots saved to `~/Pictures/Screenshots` and copied to the clipboard |
+| `record` | Screen recordings with sound, saved to `~/Videos/Recordings` |
 | `osd` | Volume and brightness keys with an on-screen level |
 | `clipboard` | Clipboard history picker |
 | `find-file` | Fuzzel file search in the home folder |

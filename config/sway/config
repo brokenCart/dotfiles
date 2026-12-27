@@ -306,6 +306,9 @@ bindsym $mod+r mode "resize"
     bindsym Shift+Print exec $HOME/.local/bin/screenshot screen
     bindsym $mod+Print exec $HOME/.local/bin/screenshot window
 
+    # Record an area of the screen with sound to ~/Videos/Recordings; press again to stop
+    bindsym Ctrl+Print exec $HOME/.local/bin/record
+
 #
 # Status Bar:
 #
