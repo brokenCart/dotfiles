@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=Restore GNOME window buttons
+Comment=sway's config hides window buttons via the shared button-layout setting; turn them back on in GNOME
+Exec=gsettings set org.gnome.desktop.wm.preferences button-layout "appmenu:minimize,maximize,close"
+OnlyShowIn=GNOME;
+NoDisplay=true
