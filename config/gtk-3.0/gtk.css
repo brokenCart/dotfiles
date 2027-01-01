@@ -44,15 +44,5 @@
 
 @define-color borders #2a2a2a;
 
-/* Square corners and no drop shadows, like the rest of the desktop
- * (sway draws the 1px window border). */
-window, decoration, headerbar, .titlebar, button, entry, spinbutton,
-combobox, popover, popover > contents, menu, .menu, tooltip, .card,
-list, listview, treeview, notebook, frame, scrolledwindow, infobar,
-messagedialog, .dialog-action-area button {
-    border-radius: 0;
-}
-decoration, decoration:backdrop { box-shadow: none; }
-
 /* Selected rows and text like ghostty's selection. */
 *:selected, selection { background-color: #2a2a2a; color: #e8e8e8; }
